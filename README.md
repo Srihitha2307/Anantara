@@ -89,3 +89,20 @@ After retraining, copy the `.pt` files into `models/` and update `models/modelA_
 ## Data and credits
 
 NASA Exoplanet Archive, MAST (Kepler, TESS, JWST, Hubble), MUSCLES. Public data, credited in the app. Habitable zone: Kopparapu et al. (2013, erratum 2014). Shoreline: Zahnle & Catling (2017). Mass–radius: Chen & Kipping (2017). `PS_*.csv` (the 38 MB full Archive dump) is deliberately not committed.
+
+## Accounts, credits and payments
+
+The site now opens on a registration page. Accounts live in MongoDB Atlas; payments use Razorpay.
+Set these on Render (Environment) and locally in your shell. Never commit them:
+
+| Variable | What |
+|---|---|
+| `MONGODB_URI` | MongoDB Atlas connection string (free M0 cluster; allow 0.0.0.0/0 in Network Access for Render) |
+| `JWT_SECRET` | any long random string |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | start with `rzp_test_` keys |
+| `CORS_ORIGINS` | optional, comma-separated extra origins |
+
+1 credit = one verdict, 2 credits = verdict with a spectrum report. Samples are free. Free plan: 10 credits on sign-up, +5 each month.
+Pro is a one-off 30-day purchase (no auto-renew). Prices live in `api/auth.py` (`PRODUCTS`, in paise) and in the pricing cards in `web/index.html`.
+The login cookie is same-origin, so the site must be served by this FastAPI app (Render/Docker). The GitHub Pages workflow can only show the static page; sign-in will not work there.
+For local tests without MongoDB: `ANANTARA_AUTH=off`.

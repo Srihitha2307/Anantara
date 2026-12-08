@@ -71,6 +71,8 @@ def test_demo_planets_physics():
 
 @pytest.fixture(scope="module")
 def client():
+    import os
+    os.environ["ANANTARA_AUTH"] = "off"  # tests run without MongoDB
     from fastapi.testclient import TestClient
     from api.server import app
     return TestClient(app)

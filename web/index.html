@@ -84,13 +84,70 @@ h1{font-size:clamp(40px,9vw,96px);letter-spacing:.32em;margin:.2em 0 .1em .32em;
 #T canvas#lcv{height:140px}#T canvas#hzv{height:110px}#T canvas#shv{height:180px}
 .mol{margin-bottom:2px}.mh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}.mh b{font-weight:600}
 @media(max-width:760px){#R,#T{top:auto;bottom:70px;left:16px;right:16px;width:auto;max-height:46%}}
+
+/* ===== accounts, pricing, smoother motion ===== */
+:root{--e:cubic-bezier(.22,1,.36,1)}
+.scr{transition:opacity 1.1s var(--e)}
+.scr .ct,.scr .hb{transition:transform 1.3s var(--e);will-change:transform}
+.scr:not(.on) .ct,.scr:not(.on) .hb{transform:translateY(18px)}
+#art,#hi{transition:transform 1.4s var(--e)}
+button{transition:border-color .45s var(--e),color .45s var(--e),background .45s var(--e),transform .45s var(--e),box-shadow .45s var(--e)}
+button:active{transform:scale(.97)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 40px -10px rgba(246,193,119,.7)}
+.cd{transition:transform .6s var(--e),border-color .6s var(--e),background .6s var(--e);animation:up .9s var(--e) both}
+.cd:hover{transform:translateY(-6px)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--e),transform 1s var(--e);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+#mc,#M{transition:opacity .5s var(--e)}
+.auth{width:min(380px,100%);margin:22px 0 4px;padding:18px;border-radius:16px;background:rgba(6,19,58,.55);border:1px solid rgba(255,214,150,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-align:left}
+.atabs{display:flex;gap:4px;background:rgba(3,8,26,.6);padding:4px;border-radius:99px;margin-bottom:12px}
+.atabs button{flex:1;border:0;background:none;border-radius:99px;padding:8px}
+.atabs button.on{background:#f6c177;color:#1a1204}
+#af{display:grid;gap:9px}
+#af input{width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid rgba(160,190,255,.25);background:rgba(3,8,26,.6);color:var(--ink);font:inherit;font-size:14px;transition:border-color .4s var(--e),box-shadow .4s var(--e)}
+#af input:focus{outline:0;border-color:#f6c177;box-shadow:0 0 0 4px rgba(246,193,119,.15)}
+#af .cta{width:100%;padding:12px;letter-spacing:.16em}
+#am{min-height:16px;font-size:12px;color:#ff9aa8}#am.ok{color:#8affc1}
+#S1 .ct{overflow-y:auto;overflow-x:hidden}
+.blk{margin:26px 0}.xh{font:400 clamp(26px,4vw,38px) "Cormorant Garamond",Georgia,serif;margin:46px 0 6px;text-shadow:0 0 30px rgba(140,190,255,.5)}
+.lede{color:#c9d8f5;max-width:720px;font-size:14.5px;margin:0 0 6px}
+.cd.sd{cursor:default}.cd.sd:hover{transform:translateY(-4px)}
+.cd ul{margin:10px 0 12px;padding-left:18px;color:#b9c7e6;font-size:12.5px}
+.pr{font:400 32px "Cormorant Garamond",Georgia,serif;color:#fff;margin:4px 0}.pr small{font:12px Inter,system-ui;color:#b9c7e6}
+.lk{background:none;border:0;border-bottom:1px solid #f6c177;border-radius:0;color:#ffe6b8;padding:2px 0}
+#xmsg{min-height:18px;margin-top:10px;font-size:12.5px;color:#ff9aa8}#xmsg.ok{color:#8affc1}
+#crl{align-self:center;font-size:12px;color:#cfe3ff;margin-right:auto}
+#tst{position:fixed;left:50%;top:24px;transform:translate(-50%,-30px);z-index:300;background:#0b1630;border:1px solid #f6c177;color:#ffe6b8;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .5s var(--e),transform .6s var(--e)}
+#tst.on{opacity:1;transform:translate(-50%,0)}
+.vid{width:100%;aspect-ratio:16/9;border:1px solid rgba(246,193,119,.3);border-radius:12px;background:#000;margin:10px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap"></head><body>
 <canvas id="pa"></canvas>
 <div id="S1" class="scr on"><svg id="art" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030a2b"/><stop offset=".55" stop-color="#0d3f94"/><stop offset="1" stop-color="#3b8fd8"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="3"/></filter><filter id="gw"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="800" height="500" fill="url(#sk)"/><g id="stg"></g><g id="sw" fill="none" stroke="#9cc4ff" stroke-linecap="round"><circle cx="560" cy="70" r="45" stroke-width="5" stroke-dasharray="120 40" opacity=".35"/><circle cx="560" cy="70" r="85" stroke-width="7" stroke-dasharray="260 70" opacity=".28"/><circle cx="560" cy="70" r="135" stroke-width="9" stroke-dasharray="380 110" opacity=".22"/><circle cx="560" cy="70" r="195" stroke-width="11" stroke-dasharray="520 160" opacity=".17"/><circle cx="560" cy="70" r="270" stroke-width="13" stroke-dasharray="700 220" opacity=".12"/></g><g filter="url(#bl)" opacity=".9"><ellipse cx="150" cy="340" rx="150" ry="34" fill="#f6e7b4"/><ellipse cx="330" cy="330" rx="120" ry="40" fill="#dff0ff"/><ellipse cx="640" cy="335" rx="170" ry="36" fill="#f6e7b4"/><ellipse cx="760" cy="320" rx="90" ry="40" fill="#dff0ff"/></g><path d="M0 360Q200 335 400 358T800 350V500H0Z" fill="#0c4aa6"/><path d="M0 395Q220 370 420 395T800 385V500H0Z" fill="#093a85"/><path d="M395 500C320 470 500 440 430 410C395 395 445 385 438 372" fill="none" stroke="#f3dd95" stroke-width="22" stroke-linecap="round"/><g transform="translate(585 356)"><rect x="-22" y="-14" width="44" height="22" fill="#f4efe0"/><polygon points="-26,-14 26,-14 0,-32" fill="#2b2f4a"/><rect x="-7" y="-9" width="11" height="11" fill="#ffb347" filter="url(#gw)"/><rect x="-6" y="-8" width="9" height="9" fill="#ffc46b"/></g><g transform="translate(430 424) scale(1.15)"><g id="ast"><rect x="-9" y="-8" width="18" height="26" rx="6" fill="#eef2f7"/><rect x="-6" y="-6" width="12" height="16" rx="3" fill="#cfd8e3"/><circle cy="-16" r="8" fill="#f4f7fb"/><rect x="-5" y="18" width="4" height="10" fill="#e8edf3"/><rect x="1" y="18" width="4" height="10" fill="#e8edf3"/></g></g></svg><div class="sh"></div>
 <div class="ct"><div class="tg">Team S38 · Domain 05 · Moon, Mars &amp; Deep-Space Exploration</div><h1>ANANTARA</h1><p>Explainable exoplanet discovery, habitable-zone mapping and atmospheric characterization.</p>
-<div class="team"><span>Banka Srihitha Reddy<em>25BAS10065</em></span><span>Ojaswita Jaiswal<em>25BAS10077</em></span><span>Kartiki Sinha<em>25BAS10020</em></span><span>Antara Verma<em>25BCY10232</em></span></div><button class="cta" id="ex">Explore now</button></div></div>
-<div id="S2" class="scr"><div id="bgs"><b></b><b></b><b></b><b></b></div><div id="tw"></div><div class="sh"></div><div class="hb"><div class="tg">Mission briefing · Team S38</div><h2>Why we built Anantara</h2><div id="tb"></div><div id="gr"></div></div><div id="hf"><button id="bk">← Back</button><button class="cta" id="lb">Launch Anantara</button></div></div>
-<div id="M"><div id="mc"></div></div>
+<div class="auth" id="au"><div class="atabs"><button id="tr" class="on" type="button">Register</button><button id="tl" type="button">Sign in</button></div><form id="af"><input id="an" placeholder="Full name" autocomplete="name"><input id="ae" type="email" placeholder="Email" autocomplete="email" required><input id="ap" type="password" placeholder="Password (8+ characters)" autocomplete="new-password" required><button class="cta" id="ag">Create account</button><div id="am"></div></form><small style="display:block;text-align:center;margin-top:6px;color:#cfe3ff">Free account · 10 credits to start</small></div></div></div>
+<div id="S2" class="scr"><div id="bgs"><b></b><b></b><b></b><b></b></div><div id="tw"></div><div class="sh"></div><div class="hb"><div class="tg">Mission briefing</div>
+<div class="blk rv" id="xabout"><div class="xh" style="margin-top:20px">What is Anantara</div><p class="lede">Anantara is one explainable pipeline for exoplanet discovery. Give it a light curve and/or a transmission spectrum and it finds the transit, shows exactly which moment and pixel triggered it, places the orbit against the habitable zone, checks whether the planet can keep an atmosphere, and fits the molecules in its spectrum into a single verdict card.</p>
+<div id="xg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px">
+<div class="cd sd rv"><i>What it does</i><b>Detect to verdict</b><span>Transit detection, orbit, habitable zone, Cosmic Shoreline and spectrum fit, all in one flow.</span></div>
+<div class="cd sd rv"><i>Why it is unique</i><b>Every call is explained</b><span>Grad-CAM shows the exact time window and pixel behind each detection, so you audit instead of trusting a score.</span></div>
+<div class="cd sd rv"><i>Why it matters</i><b>Saves telescope time</b><span>Stripped, airless rocks are flagged before scarce JWST hours are spent on them.</span></div></div></div>
+<h2>Why we built Anantara</h2><div id="tb"></div><div id="gr"></div>
+<div class="blk" id="xhow"><div class="xh rv">How to use</div><p class="lede rv">Four steps from raw data to a verdict. <button class="lk" id="xdemo" type="button">▶ Watch the demo video</button></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px">
+<div class="cd sd rv"><i>Step 01 · Upload</i><b>Add your data</b><span>Drop a light curve (CSV or FITS) and/or a transmission spectrum, or click to browse. Add the planet name for spectra. No data? Use a sample.</span></div>
+<div class="cd sd rv"><i>Step 02 · Look at</i><b>The detection</b><span>Check the folded transit, the Grad-CAM window and the pixel heatmap. Confirm the dip belongs to the target star.</span></div>
+<div class="cd sd rv"><i>Step 03 · Analyse</i><b>The world</b><span>See the orbit, the habitable-zone position and the Shoreline verdict: does it keep its air, is it borderline, or stripped?</span></div>
+<div class="cd sd rv"><i>Step 04 · Decide</i><b>Read the verdict</b><span>Review confidence, molecule strengths and the follow-up suggestion. Candidate indications only, never "life found".</span></div></div></div>
+<div class="blk" id="xprice"><div class="xh rv">Pricing</div><p class="lede rv">Verify first, research later: pay per screen. 1 credit = one verdict. 2 credits = a verdict with an atmosphere spectrum report. Samples and Learn mode are always free.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px">
+<div class="cd sd rv"><i>Free · Explorer</i><div class="pr">₹0</div><span>10 credits on sign-up, then 5 every month</span><ul><li>Shoreline verdict and 3D habitable-zone view</li><li>Grad-CAM: see why a signal was flagged</li><li>Unlimited Learn mode on samples</li></ul><span style="color:#8affc1">Your current plan</span></div>
+<div class="cd sd rv"><i>Pro · For scientists</i><div class="pr">₹1,499 <small>/ 30 days</small></div><span>150 credits</span><ul><li>Atmosphere spectrum reports</li><li>Batch-screen a whole target list</li><li>Saved history and priority speed</li></ul><button class="cta" data-buy="pro" type="button">Buy Pro</button><div style="margin-top:10px"><button class="lk" data-buy="pack50" type="button">Need more? 50 credits for ₹299</button></div></div>
+<div class="cd sd rv"><i>Institutions · Custom</i><div class="pr">Annual licence</div><span>Labs, observatories, planetariums, schools</span><ul><li>Team seats and one shared credit pool</li><li>API access for survey pipelines</li><li>Custom thresholds and private data</li></ul><a id="xcontact" class="lk" style="display:none">Contact us</a></div></div>
+<div class="rv" style="font-size:11.5px;color:#9fb0d4;margin-top:10px">Prices and credit counts are pilot proposals, to be tuned with early users. Payments are processed securely by Razorpay (UPI, cards, net banking).</div><div id="xmsg"></div></div>
+</div><div id="hf"><span id="crl"></span><button id="bk" type="button">Sign out</button><button class="cta" id="lb">Launch Anantara</button></div></div>
+<div id="M"><div id="mc"></div></div><div id="tst"></div>
 <canvas id="c"></canvas>
 <div id="brand">Anantara<span>Candidate indications only · Model A is trained on simulated spectra · see each result for its data sources</span></div>
 <div id="hint">Click the planet to begin the sky tour · drag to orbit · scroll to zoom</div>
@@ -105,7 +162,7 @@ h1{font-size:clamp(40px,9vw,96px);letter-spacing:.32em;margin:.2em 0 .1em .32em;
 <div id="lbl"></div>
 <div id="dist"></div>
 <div class="p" id="lg"><span><i style="background:#ffa066"></i>Host star</span><span><i style="background:rgba(69,224,126,.6)"></i>Habitable zone</span><span><i style="background:#ffd45e"></i>Orbit</span><span><i style="background:#9bb8d8"></i>Planet</span></div><div id="hzc"></div>
-<div id="B"><button id="bsys" style="display:none">System view</button><button id="bdist" style="display:none">Distance from Earth</button></div>
+<div id="B"><button id="bcr" type="button">Credits</button><button id="bsys" style="display:none">System view</button><button id="bdist" style="display:none">Distance from Earth</button></div>
 <script src="config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -200,7 +257,9 @@ async function upload(files){
  const fd=new FormData();[...files].forEach(f=>fd.append('files',f));fd.append('name',($('#pname').value||'').trim());
  let rec=null,hint='';
  try{const r=await fetch(API+'/api/analyse',{method:'POST',body:fd});
-  if(r.ok)rec=await r.json();
+  if(r.status===401){go('S1');return}
+   if(r.status===402){const j=await r.json().catch(()=>({}));window.noCredits(j.detail);return}
+   if(r.ok){rec=await r.json();if(rec.credits_left!=null)window.setCredits(rec.credits_left)}
   else if(r.status===405)hint='405 Method Not Allowed — GitHub Pages is static and cannot run uploads. Showing a cached sample; to analyse real files, deploy the backend (api/server.py via Render or a Hugging Face Space) and visit it, or set ANANTARA_API in web/config.js to its URL.';
   else{const j=await r.json().catch(()=>({}));hint=j.detail||('Server error '+r.status)}}
  catch(e){hint=null}
@@ -274,7 +333,7 @@ function hub(){setBg();$('#tb').innerHTML=Object.keys(HUB).map(t=>`<button data-
 $('#tb').onclick=e=>{const t=e.target.closest('button');if(t){ht=t.dataset.t;hub()}};
 $('#gr').onclick=e=>{const c=e.target.closest('.cd');if(!c)return;const d=HUB[ht][+c.dataset.i];$('#mc').className='';$('#mc').innerHTML=`<i>${ht}</i><h3>${d[0]}</h3><p>${d[1]}</p><p class="an">${d[2]}</p><button id="mx">Close</button>`;$('#M').classList.add('on');$('#mx').onclick=()=>$('#M').classList.remove('on')};
 $('#M').onclick=e=>{if(e.target.id==='M')$('#M').classList.remove('on')};
-$('#ex').onclick=()=>{hub();go('S2')};$('#bk').onclick=()=>go('S1');$('#lb').onclick=()=>go('');
+$('#lb').onclick=()=>go('');
 const mb=document.createElement('button');mb.textContent='Mission briefing';mb.onclick=()=>go('S2');$('#B').prepend(mb);
 {let h='';for(let i=0;i<110;i++)h+=`<circle class="st" cx="${Math.random()*800}" cy="${Math.random()*260}" r="${.4+Math.random()*1.1}" fill="#fff" style="animation-delay:${Math.random()*3}s"/>`;$('#stg').innerHTML=h}
 $('#S1').addEventListener('pointermove',e=>{$('#art').style.transform=`translate(${(e.clientX/innerWidth-.5)*-16}px,${(e.clientY/innerHeight-.5)*-10}px)`});
@@ -389,4 +448,39 @@ g.strokeStyle='#f6c177';g.lineWidth=1.6;g.beginPath();for(let v=3;v<=40;v+=.5){c
 g.fillStyle='#f2a65a';g.fillText('STRIPPED',l+8,t+14);g.fillStyle='#3ddc97';g.textAlign='right';g.fillText('RETAINED',l+pw-6,t+ph-8);
 [['Earth',11.2,1],['Mars',5.03,.43],['Venus',10.4,1.9]].forEach(([n,v,i])=>{g.fillStyle='#b9c7e6';g.beginPath();g.arc(X(v),Y(i),3,0,6.3);g.fill();g.textAlign='left';g.fillText(n,X(v)+6,Y(i)+3)});
 g.fillStyle=d.sh==='Stripped'?'#f2a65a':'#3ddc97';g.beginPath();g.arc(X(d.ve),Y(d.I),6,0,6.3);g.fill();g.fillStyle='#fff';g.textAlign='left';g.fillText(d.n,Math.min(X(d.ve)+9,W-90),Y(d.I)-8)}
-</script></body></html>
+</script><script>
+(()=>{
+const DEMO='https://drive.google.com/file/d/13a3590rAqHhcS0X7pLmhcSXzQoI0mIHl/preview';
+const CONTACT='';   // put your institution-enquiry email here, e.g. 'team@example.com'
+let user=null,mode='register';
+const toast=t=>{const e=$('#tst');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),4200)};
+const post=async(u,b)=>{const r=await fetch(API+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:'Please check your details and try again.');return d};
+function paintUser(u){user=u;$('#crl').textContent=u.name+' · '+u.credits+' credits · '+u.plan+' plan';$('#bcr').textContent='Credits: '+u.credits}
+window.setCredits=n=>{if(user){user.credits=n;paintUser(user)}};
+window.noCredits=m=>{toast(m||'You are out of credits.');hub();go('S2');setTimeout(()=>$('#xprice').scrollIntoView({behavior:'smooth'}),400)};
+function enter(u){paintUser(u);hub();$('#S2').scrollTop=0;go('S2');observe()}
+let io;function observe(){io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{el.style.setProperty('--d',(i%3)*.08+'s');io.observe(el)})}
+fetch(API+'/api/me').then(r=>r.ok?r.json():null).then(u=>{if(u)enter(u)}).catch(()=>{});
+function setMode(m){mode=m;$('#tr').classList.toggle('on',m==='register');$('#tl').classList.toggle('on',m==='login');$('#an').style.display=m==='register'?'':'none';
+ $('#ag').textContent=m==='register'?'Create account':'Sign in';$('#ap').autocomplete=m==='register'?'new-password':'current-password';$('#am').textContent=''}
+$('#tr').onclick=()=>setMode('register');$('#tl').onclick=()=>setMode('login');
+$('#af').onsubmit=async e=>{e.preventDefault();const m=$('#am');m.className='';m.textContent='';
+ try{const u=await post('/api/'+mode,{name:$('#an').value,email:$('#ae').value,password:$('#ap').value});m.className='ok';m.textContent='Welcome aboard…';setTimeout(()=>enter(u),450)}
+ catch(err){m.textContent=err.message}};
+$('#bk').onclick=async()=>{await post('/api/logout').catch(()=>{});user=null;$('#ap').value='';go('S1')};
+$('#bcr').onclick=()=>{hub();go('S2');setTimeout(()=>$('#xprice').scrollIntoView({behavior:'smooth'}),400)};
+$('#xdemo').onclick=()=>{$('#mc').className='wide';$('#mc').innerHTML='<i>Demo</i><h3>How to use Anantara</h3><iframe class="vid" src="'+DEMO+'" allow="autoplay; fullscreen" allowfullscreen></iframe><button id="mx" type="button">Close</button>';
+ $('#M').classList.add('on');$('#mx').onclick=()=>{$('#M').classList.remove('on');$('#mc').innerHTML=''}};
+$('#M').addEventListener('click',e=>{if(e.target.id==='M')$('#mc').innerHTML=''});
+if(CONTACT){const c=$('#xcontact');c.href='mailto:'+CONTACT+'?subject=Anantara%20institutional%20licence';c.style.display=''}
+document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{
+ const say=(t,ok)=>{const x=$('#xmsg');x.className=ok?'ok':'';x.textContent=t};say('');
+ if(typeof Razorpay==='undefined')return say('The payment window could not load. Check your connection and try again.');
+ try{const o=await post('/api/checkout',{sku:b.dataset.buy});
+  new Razorpay({key:o.key,order_id:o.orderId,amount:o.amount,currency:'INR',name:'Anantara',description:o.description,prefill:o.prefill,theme:{color:'#f6c177'},
+   handler:async resp=>{try{paintUser(await post('/api/verify',resp));say('Payment successful. Credits added.',true)}catch(e){say(e.message)}}}).open()}
+ catch(e){say(e.message)}});
+})();
+</script><script src="https://checkout.razorpay.com/v1/checkout.js" async></script></body></html>

@@ -10,26 +10,32 @@ Anantara backend (FastAPI). One process serves BOTH the API and the website, so 
 Run:  uvicorn api.server:app --port 8000      then open http://localhost:8000
 """
 import json
+import os
 import sys
 from pathlib import Path
 from typing import List, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 import torch
 import anantara_models as am
 import anantara_pipeline as pipe
+from api import auth
 
 torch.set_num_threads(2)
 MAX_BYTES = 30 * 1024 * 1024
 
 app = FastAPI(title="Anantara API", version="1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+# Login uses a same-origin cookie, so CORS is closed by default. Set CORS_ORIGINS="https://a.com,https://b.com" to allow others.
+app.add_middleware(CORSMiddleware, allow_origins=[o for o in os.getenv("CORS_ORIGINS", "").split(",") if o],
+                   allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+app.include_router(auth.router)
 
 
 @app.get("/api/health")
@@ -55,9 +61,14 @@ def _num(x):
 
 
 @app.post("/api/analyse")
-async def analyse(files: List[UploadFile] = File(...), name: str = Form(""), teff: Optional[str] = Form(None),
+async def analyse(request: Request, files: List[UploadFile] = File(...), name: str = Form(""), teff: Optional[str] = Form(None),
                   st_rad: Optional[str] = Form(None), st_mass: Optional[str] = Form(None),
                   period: Optional[str] = Form(None)):
+    user = None
+    if not auth.auth_off():
+        user = auth.current_user(request)
+        if user.get("credits", 0) < 1:
+            raise HTTPException(402, "You are out of credits. Open Mission briefing, then Pricing, to get more.")
     lc = spec = None
     hdr, lc_name, notes = {}, "", []
     for f in files[:4]:
@@ -98,6 +109,12 @@ async def analyse(files: List[UploadFile] = File(...), name: str = Form(""), tef
         rec = pipe.build_record(label, star, planet, lc, spec, notes + snotes, cached_source=star_src)
     except ValueError as e:
         raise HTTPException(422, str(e))
+    if user is not None:  # 1 credit = one verdict, 2 = verdict with an atmosphere spectrum report. Charged only on success.
+        cost = 2 if spec is not None else 1
+        paid = auth.charge(user["_id"], cost)
+        if paid is None:
+            raise HTTPException(402, f"This analysis needs {cost} credits; you have {user.get('credits', 0)}.")
+        rec["credits_left"] = paid["credits"]
     return rec
 
 

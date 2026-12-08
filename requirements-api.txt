@@ -7,3 +7,6 @@ batman-package
 fastapi
 uvicorn
 python-multipart
+pymongo
+bcrypt
+PyJWT
