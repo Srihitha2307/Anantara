@@ -170,6 +170,18 @@ body.m2 #T{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
 .rv{filter:none;transform:translateY(12px);transition:opacity .6s var(--e),transform .6s var(--e);transition-delay:var(--d,0s)}
 .rv.in{transform:none}
 }
+
+/* ===== phones: restore the early-morning look (no swirl canvas, no arch cards, original motion) ===== */
+@media(max-width:760px){
+.vg,.sky{display:none!important}
+.arch{border-radius:14px!important;text-align:left;padding-top:inherit!important}.arch:before{display:none}
+:root{--e:cubic-bezier(.22,1,.36,1)}
+button{transition:border-color .45s var(--e),color .45s var(--e),background .45s var(--e),transform .45s var(--e),box-shadow .45s var(--e)}
+.cd{transition:transform .6s var(--e),border-color .6s var(--e),background .6s var(--e);animation:up .9s var(--e) both}
+.cd.sd{animation:up .9s var(--e) both}
+.rv{opacity:0;filter:none;transform:translateY(26px);transition:opacity 1s var(--e),transform 1s var(--e);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap"></head><body>
 <canvas id="pa"></canvas>
