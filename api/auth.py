@@ -217,3 +217,78 @@ def verify(body: Verify, request: Request):
     if p.get("plan"):
         upd["$set"] = {"plan": p["plan"], "pro_until": datetime.now(timezone.utc) + timedelta(days=30)}
     return _public(db().users.find_one_and_update({"_id": u["_id"]}, upd, return_document=ReturnDocument.AFTER))
+
+
+# ---------------- forgot password / delete account ----------------
+def _mail(to, subject, html):
+    """Send through Brevo's HTTPS API (Render's free tier blocks SMTP ports). Needs BREVO_API_KEY and MAIL_FROM."""
+    key, frm = os.getenv("BREVO_API_KEY"), os.getenv("MAIL_FROM")
+    if not key or not frm:
+        raise HTTPException(503, "Password reset email is not configured yet.")
+    req = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=json.dumps({"sender": {"email": frm, "name": "Anantara"}, "to": [{"email": to}],
+                         "subject": subject, "htmlContent": html}).encode(),
+        headers={"api-key": key, "Content-Type": "application/json", "accept": "application/json"})
+    urllib.request.urlopen(req, timeout=15)
+
+
+class Forgot(BaseModel):
+    email: str
+
+
+class Reset(BaseModel):
+    token: str
+    password: str
+
+
+class Delete(BaseModel):
+    password: str
+
+
+def _h(tok):
+    return hashlib.sha256(tok.encode()).hexdigest()
+
+
+@router.post("/forgot")
+def forgot(body: Forgot, request: Request):
+    _limit(request, n=8)
+    if not os.getenv("BREVO_API_KEY") or not os.getenv("MAIL_FROM"):
+        raise HTTPException(503, "Password reset email is not configured yet.")
+    u = db().users.find_one({"email": body.email.strip().lower()})
+    if u:  # same answer whether or not the email exists
+        import secrets
+        tok = secrets.token_urlsafe(32)
+        db().resets.replace_one({"user": u["_id"]}, {"user": u["_id"], "h": _h(tok),
+                                "exp": datetime.now(timezone.utc) + timedelta(minutes=30)}, upsert=True)
+        link = (os.getenv("BASE_URL") or str(request.base_url)).rstrip("/") + "/?reset=" + tok
+        try:
+            _mail(u["email"], "Reset your Anantara password",
+                  f'<p>Hi {u["name"]},</p><p><a href="{link}">Set a new password</a>. This link works for 30 minutes.</p>'
+                  "<p>If you did not ask for this, ignore this email.</p>")
+        except Exception:
+            pass
+    return {"ok": True}
+
+
+@router.post("/reset")
+def reset(body: Reset, request: Request):
+    _limit(request)
+    if len(body.password) < 8:
+        raise HTTPException(400, "Password must be at least 8 characters.")
+    r = db().resets.find_one_and_delete({"h": _h(body.token)})
+    if not r or r["exp"].replace(tzinfo=timezone.utc) < datetime.now(timezone.utc):
+        raise HTTPException(400, "This reset link is invalid or has expired. Ask for a new one.")
+    db().users.update_one({"_id": r["user"]}, {"$set": {"hash": bcrypt.hashpw(body.password.encode()[:72], bcrypt.gensalt(12))}})
+    return {"ok": True}
+
+
+@router.post("/delete")
+def delete_account(body: Delete, request: Request, response: Response):
+    u = current_user(request)
+    if not bcrypt.checkpw(body.password.encode()[:72], u["hash"]):
+        raise HTTPException(401, "Wrong password.")
+    db().users.delete_one({"_id": u["_id"]})
+    db().resets.delete_many({"user": u["_id"]})
+    response.delete_cookie("anantara_t")  # payment records are kept for accounting
+    return {"ok": True}

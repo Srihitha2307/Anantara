@@ -106,3 +106,6 @@ Set these on Render (Environment) and locally in your shell. Never commit them:
 Pro is a one-off 30-day purchase (no auto-renew). Prices live in `api/auth.py` (`PRODUCTS`, in paise) and in the pricing cards in `web/index.html`.
 The login cookie is same-origin, so the site must be served by this FastAPI app (Render/Docker). The GitHub Pages workflow can only show the static page; sign-in will not work there.
 For local tests without MongoDB: `ANANTARA_AUTH=off`.
+
+### Forgot password email (optional but needed for reset links)
+Render's free tier blocks SMTP, so email goes through Brevo's HTTPS API (free, 300/day): create a Brevo account, verify one sender email (Senders), create an API key, then set `BREVO_API_KEY` and `MAIL_FROM` (that verified sender) on Render. Optional `BASE_URL=https://anantara-ai.onrender.com` makes reset links exact.
