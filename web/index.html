@@ -143,11 +143,11 @@ button{transition:background-color .2s var(--e),color .2s var(--e),border-color 
 #mn button.on{background:#f6c177;color:#1a1204}
 body:has(.scr.on) #mn{display:none}
 #B{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
-body.m1 #L{top:58px;left:12px;right:12px;bottom:auto;max-height:44%}
-body.m1 #R{top:calc(58px + 44% + 8px);bottom:calc(76px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-height:none;width:auto}
-body.m1 #T,body.m1 #B,body.m1 #hint{display:none!important}
-body.m2 #L,body.m2 #R{display:none!important}
-body.m2 #T{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
+body.ma #L{top:58px;left:12px;right:12px;bottom:auto;max-height:44%}
+body.ma #R{top:calc(58px + 44% + 8px);bottom:calc(76px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-height:none;width:auto}
+body.ma #T,body.ma #B,body.ma #hint{display:none!important}
+body.ms #L,body.ms #R{display:none!important}
+body.ms #T{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
 
 /* ===== Starry Night: desktop-only theme (mobile keeps the earlier Van Gogh swirl + arch cards) ===== */
 .sky{display:none}
@@ -223,7 +223,7 @@ button{transition:border-color .45s var(--e),color .45s var(--e),background .45s
 <div id="lbl"></div>
 <div id="dist"></div>
 <div class="p" id="lg"><span><i style="background:#ffa066"></i>Host star</span><span><i style="background:rgba(69,224,126,.6)"></i>Habitable zone</span><span><i style="background:#ffd45e"></i>Orbit</span><span><i style="background:#9bb8d8"></i>Planet</span></div><div id="hzc"></div>
-<div id="B"><button id="bcr" type="button">Credits</button><button id="bsys" style="display:none">System view</button><button id="bdist" style="display:none">Distance from Earth</button></div><div id="mn"><button id="m1b" class="on" type="button">1 · Analyse</button><button id="m2b" type="button">2 · Explore 3D</button></div>
+<div id="B"><button id="bcr" type="button">Credits</button><button id="bsys" style="display:none">System view</button><button id="bdist" style="display:none">Distance from Earth</button></div><div id="mn"><button id="m1b" class="on" type="button">1 · Planet</button><button id="m2b" type="button">2 · Analyse</button></div>
 <script src="config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -555,7 +555,7 @@ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{
 })();
 </script><script>
 (()=>{const mq=matchMedia('(max-width:760px)'),$=s=>document.querySelector(s);
-function pg(n){document.body.classList.toggle('m1',n===1&&mq.matches);document.body.classList.toggle('m2',n===2&&mq.matches);$('#m1b').classList.toggle('on',n===1);$('#m2b').classList.toggle('on',n===2)}
+function pg(n){document.body.classList.toggle('ms',n===1&&mq.matches);document.body.classList.toggle('ma',n===2&&mq.matches);$('#m1b').classList.toggle('on',n===1);$('#m2b').classList.toggle('on',n===2)}
 $('#m1b').onclick=()=>pg(1);$('#m2b').onclick=()=>pg(2);mq.onchange=()=>pg(1);pg(1);
 // Mobile: earlier Van Gogh swirl (unchanged). Desktop page 2: Starry Night.
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches,cs=[],sk=[],R=Math.random;
