@@ -182,6 +182,15 @@ button{transition:border-color .45s var(--e),color .45s var(--e),background .45s
 .rv{opacity:0;filter:none;transform:translateY(26px);transition:opacity 1s var(--e),transform 1s var(--e);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 }
+
+/* phones: bottom bar wraps so Sign out and Delete account stay reachable */
+@media(max-width:760px){
+#hf{flex-wrap:wrap;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(3,8,26,.95) 70%,transparent)}
+#hf #lb{order:1;flex:1 1 100%;padding:13px}
+#hf #crl{order:2;flex:1 1 100%;text-align:center;margin:0}
+#hf #bk,#hf #xdel{order:3;flex:1 1 40%;margin:0!important;padding:10px 8px;font-size:13px;text-align:center}
+#S2 .hb{padding-bottom:210px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap"></head><body>
 <canvas id="pa"></canvas>
