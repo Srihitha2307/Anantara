@@ -191,6 +191,9 @@ button{transition:border-color .45s var(--e),color .45s var(--e),background .45s
 #hf #bk,#hf #xdel{order:3;flex:1 1 40%;margin:0!important;padding:10px 8px;font-size:13px;text-align:center}
 #S2 .hb{padding-bottom:210px}
 }
+
+/* bottom bar must sit above the page content layer so its buttons receive taps */
+#hf{z-index:10}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap"></head><body>
 <canvas id="pa"></canvas>
