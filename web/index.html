@@ -148,6 +148,21 @@ body.m1 #R{top:calc(58px + 44% + 8px);bottom:calc(76px + env(safe-area-inset-bot
 body.m1 #T,body.m1 #B,body.m1 #hint{display:none!important}
 body.m2 #L,body.m2 #R{display:none!important}
 body.m2 #T{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
+
+/* ===== night-sky theme v3: wispy clouds, golden orbs, shooting stars, crescent moon ===== */
+#S2{background:linear-gradient(180deg,#030917 0%,#08163d 52%,#0f2c63 100%)}
+#S2 #bgs{display:none}
+.sky{position:sticky;top:0;height:100vh;margin-bottom:-100vh;overflow:hidden;pointer-events:none;z-index:0}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.cl{position:absolute;left:-15%;top:0;width:130%;height:100%;opacity:.5;will-change:transform}
+.c1{animation:dr1 90s ease-in-out infinite alternate}.c2{top:22%;opacity:.3;animation:dr2 130s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translateX(9%)}}@keyframes dr2{to{transform:translateX(-9%)}}
+.moon{position:absolute;right:7%;top:6%;width:clamp(72px,13vw,130px);animation:mg 9s ease-in-out infinite alternate}
+@keyframes mg{from{opacity:.8}to{opacity:1}}
+.cd.sd{background:rgba(8,18,50,.42);border:1px solid rgba(150,185,255,.14);border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rv{filter:none;transform:translateY(12px);transition:opacity .6s var(--e),transform .6s var(--e);transition-delay:var(--d,0s)}
+.rv.in{transform:none}
+@media(max-width:760px){.c2{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap"></head><body>
 <canvas id="pa"></canvas>
@@ -157,9 +172,9 @@ body.m2 #T{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
 <div id="S2" class="scr"><div id="bgs"><b></b><b></b><b></b><b></b></div><div id="tw"></div><div class="sh"></div><div class="hb"><div class="tg">Mission briefing</div>
 <div class="blk rv" id="xabout"><div class="xh" style="margin-top:20px">What is Anantara</div><p class="lede">Anantara is one explainable pipeline for exoplanet discovery. Give it a light curve and/or a transmission spectrum and it finds the transit, shows exactly which moment and pixel triggered it, places the orbit against the habitable zone, checks whether the planet can keep an atmosphere, and fits the molecules in its spectrum into a single verdict card.</p>
 <div id="xg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px">
-<div class="cd sd arch rv"><i>What it does</i><b>Detect to verdict</b><span>Transit detection, orbit, habitable zone, Cosmic Shoreline and spectrum fit, all in one flow.</span></div>
-<div class="cd sd arch rv"><i>Why it is unique</i><b>Every call is explained</b><span>Grad-CAM shows the exact time window and pixel behind each detection, so you audit instead of trusting a score.</span></div>
-<div class="cd sd arch rv"><i>Why it matters</i><b>Saves telescope time</b><span>Stripped, airless rocks are flagged before scarce JWST hours are spent on them.</span></div></div></div>
+<div class="cd sd rv"><i>What it does</i><b>Detect to verdict</b><span>Transit detection, orbit, habitable zone, Cosmic Shoreline and spectrum fit, all in one flow.</span></div>
+<div class="cd sd rv"><i>Why it is unique</i><b>Every call is explained</b><span>Grad-CAM shows the exact time window and pixel behind each detection, so you audit instead of trusting a score.</span></div>
+<div class="cd sd rv"><i>Why it matters</i><b>Saves telescope time</b><span>Stripped, airless rocks are flagged before scarce JWST hours are spent on them.</span></div></div></div>
 <h2>Why we built Anantara</h2><div id="tb"></div><div id="gr"></div>
 <div class="blk" id="xhow"><div class="xh rv">How to use</div><p class="lede rv">Four steps from raw data to a verdict. <button class="lk" id="xdemo" type="button">▶ Watch the demo video</button></p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px">
@@ -523,18 +538,18 @@ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{
 (()=>{const mq=matchMedia('(max-width:760px)'),$=s=>document.querySelector(s);
 function pg(n){document.body.classList.toggle('m1',n===1&&mq.matches);document.body.classList.toggle('m2',n===2&&mq.matches);$('#m1b').classList.toggle('on',n===1);$('#m2b').classList.toggle('on',n===2)}
 $('#m1b').onclick=()=>pg(1);$('#m2b').onclick=()=>pg(2);mq.onchange=()=>pg(1);pg(1);
-// Van Gogh sky: drifting brush strokes on a swirl field + ringed, breathing stars
-const red=matchMedia('(prefers-reduced-motion:reduce)').matches,cs=[];
-document.querySelectorAll('#S1,#S2').forEach(s=>{const c=document.createElement('canvas');c.className='vg';s.insertBefore(c,s.firstChild);cs.push(c)});
-const N=mq.matches?110:200,P=Array.from({length:N},()=>({x:Math.random(),y:Math.random(),g:Math.random()<.14,a:Math.random()}));
-const ST=[[.12,.2,26],[.3,.12,18],[.52,.26,22],[.74,.16,16],[.9,.34,24],[.2,.46,14],[.62,.5,18]];
-function field(x,y,t){const cx=.38,cy=.42,dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy)+.02;return Math.atan2(dy,dx)+1.45+Math.sin(x*7+t*.2)*.35+Math.cos(y*6-t*.15)*.3+.5/(r*14)}
-function draw(t){t*=.001;cs.forEach(c=>{const on=c.parentNode.classList.contains('on');if(!on)return;const w=c.clientWidth,h=c.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
- const x=c.getContext('2d');x.clearRect(0,0,w,h);x.lineCap='round';
- for(const p of P){const a=field(p.x,p.y,t);if(!red){p.x+=Math.cos(a)*.00018;p.y+=Math.sin(a)*.00018}if(p.x<0||p.x>1||p.y<0||p.y>1){p.x=Math.random();p.y=Math.random()}
-  x.strokeStyle=p.g?'rgba(246,200,110,.32)':`hsla(${212+p.a*22},65%,${42+p.a*22}%,.26)`;x.lineWidth=p.g?2.2:1.8;x.beginPath();x.moveTo(p.x*w,p.y*h);x.lineTo(p.x*w+Math.cos(a)*11,p.y*h+Math.sin(a)*11);x.stroke()}
- for(const[sx,sy,r]of ST){const px=sx*w,py=sy*h,k=1+(red?0:Math.sin(t*1.2+sx*9)*.08),g=x.createRadialGradient(px,py,0,px,py,r*3.2*k);g.addColorStop(0,'rgba(255,236,170,.75)');g.addColorStop(.25,'rgba(246,193,119,.28)');g.addColorStop(1,'rgba(246,193,119,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r*3.2*k,0,6.283);x.fill();
-  for(let i=1;i<=3;i++){x.strokeStyle=`rgba(255,226,150,${.28/i})`;x.lineWidth=1.4;x.beginPath();x.arc(px,py,r*(.55+i*.5)*k,0,6.283);x.stroke()}}});
+// Night sky: drifting wisp clouds (CSS), floating golden orbs, twinkling stars, shooting stars
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches,sk=[];
+const cloud=(id,seed,c)=>`<svg class="cl ${c}"><filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".005 .012" numOctaves="4" seed="${seed}"/><feColorMatrix values="0 0 0 0 .62 0 0 0 0 .74 0 0 0 0 .96 0 0 0 1.9 -.78"/></filter><rect width="100%" height="100%" filter="url(#${id})"/></svg>`;
+const NB=cloud('n1',4,'c1')+cloud('n2',11,'c2')+'<svg class="moon" viewBox="0 0 100 100"><defs><radialGradient id="mg"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#f6c177" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#mg)"/><path d="M62 20A30 30 0 1 0 62 80A40 40 0 0 1 62 20Z" fill="#f8d98a"/></svg>';
+document.querySelectorAll('#S1,#S2').forEach(s=>{const w=document.createElement('div');w.className='sky';w.innerHTML=(s.id==='S2'?NB:'')+'<canvas></canvas>';s.insertBefore(w,s.firstChild);sk.push({s,c:w.querySelector('canvas'),home:s.id==='S2',sh:null,nx:2})});
+const R=Math.random,OR=Array.from({length:mq.matches?8:14},()=>({x:R(),y:R()*.8,r:3+R()*5,p:R()*6.28,v:.15+R()*.25})),ST=Array.from({length:mq.matches?50:90},()=>({x:R(),y:R(),r:.4+R()*1.1,p:R()*6.28,v:.6+R()*1.5}));
+function draw(t){t*=.001;sk.forEach(k=>{if(!k.s.classList.contains('on'))return;const c=k.c,w=c.clientWidth,h=c.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const x=c.getContext('2d');x.clearRect(0,0,w,h);
+ if(k.home)for(const q of ST){x.globalAlpha=.35+.65*(.5+.5*Math.sin(t*q.v+q.p));x.fillStyle='#e8f0ff';x.beginPath();x.arc(q.x*w,q.y*h,q.r,0,6.283);x.fill()}x.globalAlpha=1;
+ for(const o of OR){const px=(o.x+Math.sin(t*o.v*.3+o.p)*.02)*w,py=(o.y+Math.cos(t*o.v*.25+o.p)*.025)*h,a=.55+.45*Math.sin(t*o.v+o.p),R2=o.r*5,g=x.createRadialGradient(px,py,0,px,py,R2);g.addColorStop(0,`rgba(255,226,150,${.9*a})`);g.addColorStop(.18,`rgba(246,193,119,${.4*a})`);g.addColorStop(1,'rgba(246,193,119,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,R2,0,6.283);x.fill()}
+ if(!red){if(!k.sh&&t>k.nx){k.sh={x:w*(.4+R()*.7),y:-20+R()*h*.3,l:0};k.nx=t+5+R()*6}
+  if(k.sh){const e=k.sh,d=Math.min(w,900)*.28;e.l+=.012;const hx=e.x-e.l*w*.9,hy=e.y+e.l*w*.5,g=x.createLinearGradient(hx,hy,hx+d*.87,hy-d*.5);g.addColorStop(0,`rgba(190,220,255,${1-e.l})`);g.addColorStop(1,'rgba(120,170,255,0)');x.strokeStyle=g;x.lineWidth=2;x.lineCap='round';x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+d*.87,hy-d*.5);x.stroke();if(e.l>=1)k.sh=null}}});
  if(!red)requestAnimationFrame(draw)}
 requestAnimationFrame(draw);if(red)setTimeout(()=>draw(0),400);
 })();
