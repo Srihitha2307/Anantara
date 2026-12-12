@@ -227,6 +227,18 @@ button{transition:border-color .45s var(--e),color .45s var(--e),background .45s
 #ws .rep{margin-top:16px;font-size:14.5px;line-height:1.55;color:#dbe6ff}
 #ws .go{margin-top:22px;width:100%;padding:15px;border:0;border-radius:99px;background:linear-gradient(120deg,#f6c177,#ffe6b8);color:#1a1204;font:600 15px system-ui;letter-spacing:.06em}
 #ws .re{margin-top:10px;width:100%;padding:12px;border-radius:99px;background:none;border:1px solid rgba(255,255,255,.3);color:#fff}
+
+/* ===== backgrounds: desktop page 2 = night clouds photo (meteors stay), mobile story = Starry Night painting (slow pan) ===== */
+@media(min-width:761px){
+#S2{background:linear-gradient(rgba(2,6,22,.16),rgba(2,6,22,.36)),url(img/sky-desktop.jpg) 50% 14%/cover no-repeat,#020a26}
+.cl,.moon,.sil{display:none}
+}
+#W{background:#030714;overflow:hidden}
+#W::before{content:"";position:absolute;top:0;left:0;height:100%;width:calc(100vh*1.7766);min-width:100vw;background:url(img/sky-story.jpg) 0 0/100% 100% no-repeat;animation:vgpan 70s ease-in-out infinite alternate;will-change:transform}
+@keyframes vgpan{from{transform:translateX(-18%)}to{transform:translateX(calc(-100% + 100vw + 14%))}}
+#W::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 58%,rgba(3,8,26,.54) 0%,rgba(3,8,26,.2) 100%),linear-gradient(rgba(3,8,26,.4),transparent 22%,transparent 72%,rgba(3,8,26,.5))}
+#wp,#wh,#ws{position:relative;z-index:1}
+#ws{text-shadow:0 2px 22px rgba(2,6,22,.85)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap"></head><body>
 <canvas id="pa"></canvas>
@@ -628,13 +640,9 @@ function fd(x,y,t){let vx=0,vy=0.12;for(const[cx,cy,k]of V){const dx=x-cx,dy=(y-
 function drawD(t){sk.forEach(k=>{if(!k.s.classList.contains('on')||!k.c.clientWidth)return;const c=k.c,w=c.clientWidth,h=c.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
  const x=c.getContext('2d');x.clearRect(0,0,w,h);x.lineCap='round';
  if(k.home){
-  for(const p of DP){const a=fd(p.x,p.y,t);if(!red){p.x+=Math.cos(a)*.00035;p.y+=Math.sin(a)*.00035}if(p.x<0||p.x>1||p.y<0||p.y>.9){p.x=R();p.y=R()*.85}
-   const l=p.h;x.strokeStyle=l<.15?'rgba(250,208,120,.4)':`hsla(${208+l*34},75%,${46+l*26}%,.42)`;x.lineWidth=l<.15?2.6:2.2;x.beginPath();let qx=p.x*w,qy=p.y*h,aa=a;x.moveTo(qx,qy);for(let i=0;i<7;i++){qx+=Math.cos(aa)*6;qy+=Math.sin(aa)*6;aa=fd(qx/w,qy/h,t);x.lineTo(qx,qy)}x.stroke()}
   for(const q of DS){x.globalAlpha=.3+.7*(.5+.5*Math.sin(t*q.v+q.p));x.fillStyle='#eef0ff';x.beginPath();x.arc(q.x*w,q.y*h,q.r,0,6.283);x.fill()}x.globalAlpha=1;
-  for(const[sx,sy,r]of BG){const px=sx*w,py=sy*h,m=Math.min(w,1400)/1400,k2=(1+(red?0:Math.sin(t*1.1+sx*9)*.1))*m,g=x.createRadialGradient(px,py,0,px,py,r*3.6*k2);g.addColorStop(0,'rgba(255,238,170,.85)');g.addColorStop(.22,'rgba(246,196,110,.32)');g.addColorStop(1,'rgba(246,193,119,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r*3.6*k2,0,6.283);x.fill();
-   for(let i=1;i<=4;i++){x.strokeStyle=`rgba(255,228,150,${.32/i})`;x.lineWidth=1.5;x.beginPath();x.arc(px,py,r*(.5+i*.48)*k2,0,6.283);x.stroke()}}
-  if(!red){if(!k.sh&&t>k.nx){k.sh={x:w*(.4+R()*.7),y:-20+R()*h*.3,l:0};k.nx=t+5+R()*6}
-   if(k.sh){const e=k.sh,d=Math.min(w,900)*.28;e.l+=.012;const hx=e.x-e.l*w*.9,hy=e.y+e.l*w*.5,g=x.createLinearGradient(hx,hy,hx+d*.87,hy-d*.5);g.addColorStop(0,`rgba(200,215,255,${1-e.l})`);g.addColorStop(1,'rgba(130,160,255,0)');x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+d*.87,hy-d*.5);x.stroke();if(e.l>=1)k.sh=null}}
+  if(!red){if(!k.sh&&t>k.nx){k.sh={x:w*(.4+R()*.7),y:-20+R()*h*.3,l:0};k.nx=t+2.5+R()*4}
+   if(k.sh){const e=k.sh,d=Math.min(w,900)*.36;e.l+=.011;const hx=e.x-e.l*w*.9,hy=e.y+e.l*w*.5,g=x.createLinearGradient(hx,hy,hx+d*.87,hy-d*.5);g.addColorStop(0,`rgba(200,215,255,${1-e.l})`);g.addColorStop(1,'rgba(130,160,255,0)');x.strokeStyle=g;x.lineWidth=2.4;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+d*.87,hy-d*.5);x.stroke();if(e.l>=1)k.sh=null}}
  }})}
 function draw(t){t*=.001;drawM(t);drawD(t);if(!red)requestAnimationFrame(draw)}
 requestAnimationFrame(draw);if(red)setTimeout(()=>draw(0),400);
