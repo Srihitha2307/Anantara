@@ -230,12 +230,12 @@ button{transition:border-color .45s var(--e),color .45s var(--e),background .45s
 
 /* ===== backgrounds: desktop page 2 = night clouds photo (meteors stay), mobile story = Starry Night painting (slow pan) ===== */
 @media(min-width:761px){
-#S2{background:linear-gradient(rgba(2,6,22,.16),rgba(2,6,22,.36)),url(img/sky-desktop.jpg) 50% 14%/cover no-repeat,#020a26}
+#S2{background:linear-gradient(rgba(2,6,22,.34),rgba(2,6,22,.52)),url(img/sky-painting.jpg) 50% 30%/cover no-repeat,#020a26}
 .cl,.moon,.sil{display:none}
 }
 #W{background:#030714;overflow:hidden}
-#W::before{content:"";position:absolute;top:0;left:0;height:100%;width:calc(100vh*1.7766);min-width:100vw;background:url(img/sky-story.jpg) 0 0/100% 100% no-repeat;animation:vgpan 70s ease-in-out infinite alternate;will-change:transform}
-@keyframes vgpan{from{transform:translateX(-18%)}to{transform:translateX(calc(-100% + 100vw + 14%))}}
+#W::before{content:"";position:absolute;inset:0;background:url(img/sky-clouds.jpg) 50% 30%/cover no-repeat;animation:vgzoom 40s ease-in-out infinite alternate;will-change:transform}
+@keyframes vgzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 #W::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 58%,rgba(3,8,26,.54) 0%,rgba(3,8,26,.2) 100%),linear-gradient(rgba(3,8,26,.4),transparent 22%,transparent 72%,rgba(3,8,26,.5))}
 #wp,#wh,#ws{position:relative;z-index:1}
 #ws{text-shadow:0 2px 22px rgba(2,6,22,.85)}
