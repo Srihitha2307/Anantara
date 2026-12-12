@@ -194,6 +194,39 @@ button{transition:border-color .45s var(--e),color .45s var(--e),background .45s
 
 /* bottom bar must sit above the page content layer so its buttons receive taps */
 #hf{z-index:10}
+/* ===== phones: planet page tidy-up + results story ===== */
+@media(max-width:760px){
+#R{display:none!important}
+#B{left:12px;right:12px;transform:none;bottom:calc(76px + env(safe-area-inset-bottom,0px));flex-wrap:wrap;justify-content:center;gap:6px}
+#B button{padding:8px 12px;font-size:11.5px;white-space:nowrap}
+#hint{left:12px;right:12px;transform:none;top:auto;bottom:calc(170px + env(safe-area-inset-bottom,0px));text-align:center}
+}
+#W{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;color:#fff;-webkit-user-select:none;user-select:none;touch-action:manipulation;background:radial-gradient(120% 70% at 50% 0%,#17358a 0%,#08112e 55%,#030714 100%)}
+#W.on{display:flex}
+#wp{display:flex;gap:4px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0}
+#wp i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+#wp b{display:block;height:100%;width:0;background:#fff}
+#wp i.d b{width:100%}#wp i.a b{animation:wf 6s linear forwards}
+#W.hold #wp i.a b{animation-play-state:paused}
+@keyframes wf{to{width:100%}}
+#wh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#cfe3ff}
+#wx{background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:4px 8px}
+#ws{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 26px 40px;overflow:hidden}
+#ws>*{animation:wi .6s var(--e) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes wi{from{opacity:0;transform:translateY(16px)}}
+#ws .k{border:0;background:none;padding:0;box-shadow:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#f6c177;margin-bottom:12px}
+#ws .big{font:300 clamp(54px,19vw,92px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;word-break:break-word}
+#W[data-s="1"] .big{color:#8ab4ff}#W[data-s="2"] .big{color:#7ef0b0}#W[data-s="3"] .big{color:#ffb38a}#W[data-s="5"] .big{font-size:clamp(40px,13vw,64px);color:#f6c177}
+#ws .sub{margin-top:14px;font-size:15px;line-height:1.5;color:#c9d8f5}
+#ws .bar{height:8px;border-radius:5px;background:rgba(255,255,255,.14);margin-top:22px;overflow:hidden}
+#ws .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#f6c177,#ffe6b8);transform-origin:left;animation:bf .9s var(--e) .25s both}
+@keyframes bf{from{transform:scaleX(0)}}
+#ws .rk{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:4px 10px;margin-top:16px}
+#ws .rk em{font:300 30px "Cormorant Garamond",Georgia,serif;color:#f6c177;font-style:normal}
+#ws .rk .bar{grid-column:2/4;margin:0}
+#ws .rep{margin-top:16px;font-size:14.5px;line-height:1.55;color:#dbe6ff}
+#ws .go{margin-top:22px;width:100%;padding:15px;border:0;border-radius:99px;background:linear-gradient(120deg,#f6c177,#ffe6b8);color:#1a1204;font:600 15px system-ui;letter-spacing:.06em}
+#ws .re{margin-top:10px;width:100%;padding:12px;border-radius:99px;background:none;border:1px solid rgba(255,255,255,.3);color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap"></head><body>
 <canvas id="pa"></canvas>
@@ -229,7 +262,7 @@ button{transition:border-color .45s var(--e),color .45s var(--e),background .45s
  <label id="drop">Drop a light curve (CSV or FITS) and/or a transmission spectrum<br><small>or click to browse</small><input type="file" id="f" multiple hidden></label>
  <input id="pname" placeholder="Planet name (optional), e.g. K2-18 b" style="width:100%;box-sizing:border-box;margin:8px 0 0;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:rgba(10,24,66,.45);color:var(--ink);font:inherit;font-size:12px">
  <div class="chips"><small>Samples</small><button data-i="0">TRAPPIST-1 b</button><button data-i="1">K2-18 b</button><button data-i="2">LHS 1140 b</button></div>
- <ol id="pipe"></ol><div id="sum"></div>
+ <button id="rpl" type="button" style="display:none;margin:10px 0 0;width:100%">▶ Replay results</button><ol id="pipe"></ol><div id="sum"></div>
 </div>
 <div class="p" id="R"><div class="h">Analysis result</div><div id="res"></div></div><div class="p" id="T"></div>
 <div id="lbl"></div>
@@ -324,7 +357,7 @@ async function analyse(i,name){if(busy)return;busy=true;ready=false;endTour();se
  for(const l of li){l.className='on';await sleep(780);l.className='ok'}
  sys.visible=true;ready=true;busy=false;const d=cur;view('star',.7,1.0,24);
  $('#hint').style.display='block';$('#bsys').style.display='';$('#bdist').style.display=d.dunk?'none':'';
- $('#res').innerHTML=sum(d);$('#R').style.display='block';$('#rt').onclick=startTour;if($('#rd'))$('#rd').onclick=()=>setMode('dist')}
+ $('#res').innerHTML=sum(d);$('#R').style.display='block';$('#rt').onclick=startTour;if($('#rd'))$('#rd').onclick=()=>setMode('dist');window.openStory&&window.openStory(d)}
 async function upload(files){
  if(busy||!files.length)return;
  const fd=new FormData();[...files].forEach(f=>fd.append('files',f));fd.append('name',($('#pname').value||'').trim());
@@ -568,7 +601,7 @@ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{
 </script><script>
 (()=>{const mq=matchMedia('(max-width:760px)'),$=s=>document.querySelector(s);
 function pg(n){document.body.classList.toggle('ms',n===1&&mq.matches);document.body.classList.toggle('ma',n===2&&mq.matches);$('#m1b').classList.toggle('on',n===1);$('#m2b').classList.toggle('on',n===2)}
-$('#m1b').onclick=()=>pg(1);$('#m2b').onclick=()=>pg(2);mq.onchange=()=>pg(1);pg(1);
+window.pgSet=pg;$('#m1b').onclick=()=>pg(1);$('#m2b').onclick=()=>pg(2);mq.onchange=()=>pg(1);pg(1);
 // Mobile: earlier Van Gogh swirl (unchanged). Desktop page 2: Starry Night.
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches,cs=[],sk=[],R=Math.random;
 const cloud=(id,seed,c)=>`<svg class="cl ${c}"><filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".005 .012" numOctaves="4" seed="${seed}"/><feColorMatrix values="0 0 0 0 .66 0 0 0 0 .62 0 0 0 0 .98 0 0 0 1.9 -.8"/></filter><rect width="100%" height="100%" filter="url(#${id})"/></svg>`;
@@ -606,4 +639,34 @@ function drawD(t){sk.forEach(k=>{if(!k.s.classList.contains('on')||!k.c.clientWi
 function draw(t){t*=.001;drawM(t);drawD(t);if(!red)requestAnimationFrame(draw)}
 requestAnimationFrame(draw);if(red)setTimeout(()=>draw(0),400);
 })();
-</script><script src="https://checkout.razorpay.com/v1/checkout.js" async></script></body></html>
+</script><script>
+(()=>{const q=x=>document.querySelector(x),mq=matchMedia('(max-width:760px)');
+const W=document.createElement('div');W.id='W';W.innerHTML='<div id="wp"></div><div id="wh"><span id="wn"></span><button id="wx" type="button" aria-label="Close">✕</button></div><div id="ws"></div>';document.body.appendChild(W);
+let SL=[],cur=0,last=null;
+const L=(h,i)=>h.replace(/^<(\w+)/,'<$1 style="--i:'+i+'"');
+function build(d){const fit=d.hzs==='Inside'?90:d.hzs==='Optimistic only'?55:15,mol=d.mol?Object.entries(d.mol).sort((a,b)=>b[1]-a[1]).slice(0,5):[],
+ rk=d.sh==='Stripped'?'Deprioritized':d.hzs==='Inside'?'Highest priority':d.hzs==='Optimistic only'?'High priority':'Standard',rp=q('#rpt')?q('#rpt').innerText:'',bar=v=>'<div class="bar"><i style="width:'+Math.max(2,Math.min(100,v))+'%"></i></div>';
+ return [
+ ['<div class="k">Analysis complete</div>','<div class="big">'+esc(d.n)+'</div>','<div class="sub">'+d.P+' day period · '+d.a+' AU orbit'+(d.dunk?'':' · '+d.d+' light-years away')+'</div>'],
+ d.cf==null?['<div class="k">Transit detection</div>','<div class="big">—</div>','<div class="sub">No light curve was uploaded, so no transit was vetted.</div>']
+  :['<div class="k">Transit detection</div>','<div class="big">'+Math.round(d.cf*100)+'%</div>','<div class="sub">confidence that the dip is a real planet, not noise</div>',bar(d.cf*100)],
+ ['<div class="k">Habitable zone</div>','<div class="big">'+d.hzs+'</div>','<div class="sub">Orbit '+d.a+' AU · zone '+d.hz[1].toFixed(3)+'–'+d.hz[2].toFixed(3)+' AU</div>',bar(fit),'<div class="sub" style="font-size:12px">Habitable-zone fit '+fit+'%</div>'],
+ ['<div class="k">Cosmic Shoreline</div>','<div class="big">'+d.sh+'</div>','<div class="sub">'+(d.I!=null?'XUV light ×'+Math.round(d.I)+' Earth · ':'')+(d.ve!=null?'escape velocity '+d.ve.toFixed(1)+' km/s':'')+'</div>','<div class="sub" style="font-size:13px">'+(d.sh==='Stripped'?'Likely stripped of its atmosphere.':d.sh==='Retained'?'Gravity can hold an atmosphere.':'Borderline: could go either way.')+'</div>'],
+ mol.length?['<div class="k">Top molecules</div>'].concat(mol.map(m=>'<div class="rk"><em>#</em><span>'+esc(m[0])+'</span><b>'+Math.round(m[1]*100)+'%</b>'+bar(m[1]*100)+'</div>').map((h,j)=>h.replace('<em>#','<em>'+(j+1)))):['<div class="k">Atmosphere</div>','<div class="big" style="font-size:48px">No spectrum</div>','<div class="sub">Add a transmission spectrum to rank the molecules.</div>'],
+ ['<div class="k">Final verdict</div>','<div class="big">'+rk+'</div>','<div class="rep">'+esc(rp)+'</div>','<button class="go" id="w3d" type="button">See the 3D version →</button>','<button class="re" id="wre" type="button">Replay</button>']];}
+function show(n){cur=Math.max(0,Math.min(SL.length-1,n));W.dataset.s=cur;
+ q('#wp').innerHTML=SL.map((_,j)=>'<i class="'+(j<cur?'d':j===cur&&cur<SL.length-1?'a':j===cur?'d':'')+'"><b></b></i>').join('');
+ q('#ws').innerHTML=SL[cur].map((h,i)=>L(h,i)).join('');
+ const a=q('#wp i.a b');if(a)a.addEventListener('animationend',()=>step(1),{once:true});
+ const g=q('#w3d');if(g)g.onclick=()=>{close();window.pgSet&&window.pgSet(1)};const r=q('#wre');if(r)r.onclick=()=>show(0)}
+function step(k){if(!W.classList.contains('on'))return;if(k>0&&cur>=SL.length-1)return;show(cur+k)}
+function close(){W.classList.remove('on')}
+window.openStory=d=>{if(!mq.matches)return;last=d;SL=build(d);q('#wn').textContent=d.n;W.classList.add('on');show(0);q('#rpl').style.display='';q('#rpl').onclick=()=>{SL=build(last);W.classList.add('on');show(0)}};
+q('#wx').onclick=close;
+let t0=0,held=false;
+W.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;held=true;t0=Date.now();W.classList.add('hold')});
+W.addEventListener('pointerup',e=>{if(!held)return;held=false;W.classList.remove('hold');if(Date.now()-t0<260)step(e.clientX/innerWidth<.33?-1:1)});
+W.addEventListener('pointercancel',()=>{held=false;W.classList.remove('hold')});
+})();
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" async></script></body></html>
